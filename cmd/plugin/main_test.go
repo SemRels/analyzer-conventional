@@ -60,3 +60,25 @@ func TestRunAllowsMissingCommitEnv(t *testing.T) {
 	require.Empty(t, stderr.String())
 	require.Contains(t, stdout.String(), "\"bump\":\"none\"")
 }
+
+func TestRunDryRunLogsDecisionAndReason(t *testing.T) {
+	t.Parallel()
+
+	getenv := func(key string) string {
+		switch key {
+		case "SEMREL_COMMITS":
+			return `["feat: add dry-run"]`
+		case "SEMREL_DRY_RUN":
+			return "true"
+		}
+		return ""
+	}
+
+	var stdout, stderr bytes.Buffer
+	code := run(&stdout, &stderr, getenv)
+
+	require.Equal(t, 0, code)
+	require.Contains(t, stderr.String(), "plugin_schema_version=1")
+	require.Contains(t, stderr.String(), "[dry-run] analyzer-conventional: decision=minor")
+	require.Contains(t, stdout.String(), "\"bump\":\"minor\"")
+}
