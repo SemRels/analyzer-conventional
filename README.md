@@ -8,9 +8,23 @@
 
 Determines the semantic version bump from Conventional Commit messages.
 
-This plugin is distributed as the standalone Go binary `semrel-plugin-analyzer-conventional`. Semrel executes the binary as a subprocess, provides plugin configuration through `SEMREL_PLUGIN_*` environment variables, provides release context through `SEMREL_*` environment variables, reads standard output, and treats exit code `0` as success and any non-zero exit code as failure. Install the binary in `~/.semrel/plugins/` or anywhere on your `$PATH`.
+This plugin is distributed as the standalone Go binary
+`semrel-plugin-analyzer-conventional`. Semrel executes the binary as a
+subprocess, provides plugin configuration through `SEMREL_PLUGIN_*` environment
+variables, provides release context through `SEMREL_*` environment variables,
+reads standard output, and treats exit code `0` as success and any non-zero exit
+code as failure. Install the binary in `~/.semrel/plugins/` or anywhere on your
+`$PATH`.
 
 ## Installation
+
+```sh
+semrel plugin install @semrel/analyzer-conventional
+```
+
+This installs the binary from the registry and records its checksums in
+`.semrel.lock`. See the [plugin documentation] for configuration, prerequisites,
+and dry-run behavior.
 
 ### Binary
 
@@ -20,13 +34,15 @@ go install github.com/SemRels/analyzer-conventional/cmd/plugin@latest
 
 ### Docker
 
-Pre-built, multi-platform images (linux/amd64, linux/arm64) are published to the GitHub Container Registry on every release:
+Pre-built, multi-platform images (linux/amd64, linux/arm64) are published to the
+GitHub Container Registry on every release:
 
 ```bash
 docker pull ghcr.io/semrels/analyzer-conventional:latest
 ```
 
-Images are signed with [cosign](https://github.com/sigstore/cosign) and include a full SBOM attestation. Verify the signature:
+Images are signed with [cosign](https://github.com/sigstore/cosign) and include
+a full SBOM attestation. Verify the signature:
 
 ```bash
 cosign verify ghcr.io/semrels/analyzer-conventional:latest \
@@ -48,7 +64,10 @@ plugins:
 
 ## Options
 
-Every option can be set as an entry under `args` in `.semrel.yaml`. semrel passes each entry to the plugin as the environment variable shown in the table, so you can also set that variable directly (for example in your CI environment) instead of using `args`.
+Every option can be set as an entry under `args` in `.semrel.yaml`. semrel
+passes each entry to the plugin as the environment variable shown in the table,
+so you can also set that variable directly (for example in your CI environment)
+instead of using `args`.
 
 | Argument | Environment variable | Required | Description | Default |
 | --- | --- | --- | --- | --- |
@@ -64,7 +83,8 @@ Every option can be set as an entry under `args` in `.semrel.yaml`. semrel passe
 
 ## Example behavior
 
-The plugin reads commit history, classifies commits using Conventional Commit rules, and emits the resulting bump decision for semrel to use.
+The plugin reads commit history, classifies commits using Conventional Commit
+rules, and emits the resulting bump decision for semrel to use.
 
 ### Breaking changes
 
@@ -91,3 +111,5 @@ Both forms can appear together in the same commit.
 ## License
 
 Apache-2.0
+
+[plugin documentation]: https://www.semrel.io/plugins/analyzers/analyzer-conventional/
